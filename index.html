@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sayur Kusna</title>
+    <!-- Standar terbaru untuk aplikasi web di iPhone -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <!-- Ikon Aplikasi untuk iPhone -->
+    <link rel="apple-touch-icon" href="frontend/logo sayur kusna.jpeg" />
+
+    <!-- Splash Screen (Gambar saat aplikasi baru dibuka) -->
+    <link
+      rel="apple-touch-startup-image"
+      href="frontend/logo sayur kusna.jpeg"
+    />
+
+    <link rel="stylesheet" href="frontend/style.css?v=1.1" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="splash-screen">
+      <div class="splash-content">
+        <img
+          src="frontend/logo_sayur_kusna-removebg-preview.png"
+          class="zoom-in-out"
+        />
+        <h2 class="fade-text">Sayur Kusna</h2>
+      </div>
+    </div>
+
+    <div class="login-container" id="loginPage">
+      <header class="header-section">
+        <div class="logo-wrapper">
+          <img
+            src="frontend/logo_sayur_kusna-removebg-preview.png"
+            alt="Logo Sayur Kusna"
+            class="main-logo"
+          />
+        </div>
+        <h1 class="brand-name">Sayur Kusna</h1>
+        <div class="badge-fresh">SAYURAN SEGAR 100%</div>
+        <p class="tagline">
+          Segar setiap hari, sehat setiap saat
+          <i class="fas fa-leaf color-green"></i>
+        </p>
+      </header>
+
+      <main class="login-card">
+        <h2>Selamat datang kembali! <i class="fas fa-leaf color-green"></i></h2>
+        <p class="subtitle">Masuk untuk melanjutkan belanja sayuran segar</p>
+        <form id="loginForm">
+          <div class="input-group">
+            <i class="far fa-envelope icon-left"></i>
+            <input
+              type="text"
+              id="username"
+              placeholder="Email atau No. HP"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <i class="fas fa-lock icon-left"></i>
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            />
+            <i class="far fa-eye icon-right" onclick="togglePassword()"></i>
+          </div>
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" checked />
+              <span class="checkmark"></span> Ingat saya
+            </label>
+            <a href="#" class="forgot-link">Lupa password?</a>
+          </div>
+          <button type="button" class="btn-login" onclick="login()">
+            <i class="fas fa-leaf"></i> Masuk
+          </button>
+        </form>
+        <div class="divider"><span>atau masuk dengan</span></div>
+        <div class="social-login">
+          <button class="btn-social btn-google">
+            <img
+              src="https://www.gstatic.com/images/branding/product/2x/gsa_512dp.png"
+              alt="Google"
+              width="20"
+            />
+            Google
+          </button>
+          <button class="btn-social btn-facebook">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg"
+              alt="Facebook"
+              width="20"
+            />
+            Facebook
+          </button>
+        </div>
+        <div class="footer-register">
+          Belum punya akun?
+          <a href="#" class="register-link">Daftar sekarang</a>
+        </div>
+      </main>
+    </div>
+
+    <div class="main-slider-viewport">
+      <div class="main-slider-track" id="mainSlider">
+        <div id="beranda" class="slide-page active-slide">
+          <div class="home-header">
+            <div class="welcome-section">
+              <h1>Halo, <span id="display-username">Sakti Pratama</span>!</h1>
+              <p>Siap jualan sayur hari ini?</p>
+            </div>
+            <img
+              src="frontend/logo_sayur_kusna-removebg-preview.png"
+              class="home-logo"
+            />
+          </div>
+          <div class="main-card">
+            <p class="label">Keuntungan Hari Ini</p>
+            <h1 id="homeKeuntungan">Rp 0</h1>
+            <div class="main-info">
+              <div>
+                <small>Hutang</small>
+                <p id="homeHutang">Rp 0</p>
+              </div>
+              <div>
+                <small>Status</small>
+                <p class="status-open">🟢 Buka</p>
+              </div>
+            </div>
+          </div>
+          <div class="quick-stats">
+            <div class="stat-box">
+              <p>Hari</p>
+              <h3 id="rekapHari">Rp 0</h3>
+            </div>
+            <div class="stat-box">
+              <p>Minggu</p>
+              <h3 id="rekapMinggu">Rp 0</h3>
+            </div>
+            <div class="stat-box">
+              <p>Bulan</p>
+              <h3 id="rekapBulan">Rp 0</h3>
+            </div>
+          </div>
+          <div class="menu-modern">
+            <div onclick="showPage('dagang')" class="menu-item">
+              <span class="material-icons">trending_up</span>
+              <p>Dagang</p>
+            </div>
+            <div onclick="showPage('pesanan')" class="menu-item">
+              <span class="material-icons">inventory</span>
+              <p>Pesanan</p>
+            </div>
+            <div onclick="showPage('hutang')" class="menu-item">
+              <span class="material-icons">credit_card</span>
+              <p>Hutang</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="riwayat" class="slide-page">
+          <div
+            class="riwayat-header"
+            style="
+              padding: 20px;
+              background: white;
+              margin-bottom: 15px;
+              border-radius: 0 0 25px 25px;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span
+                class="material-icons"
+                style="color: var(--primary); font-size: 28px"
+                >history_edu</span
+              >
+              <h2 style="margin: 0; font-size: 1.5rem">Jurnal Toko</h2>
+            </div>
+            <p style="color: #777; font-size: 0.8rem; margin-top: 5px">
+              Aktivitas keuangan dan transaksi hari ini
+            </p>
+          </div>
+
+          <div class="page-body" style="padding: 0 20px">
+            <div class="rekap-container">
+              <div class="rekap-mini-card">
+                <small>Uang Masuk</small>
+                <h3 id="totalPesanan">Rp 0</h3>
+              </div>
+              <div class="rekap-mini-card">
+                <small>Piutang</small>
+                <h3 id="totalHutang" style="color: #e74c3c">Rp 0</h3>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                background: var(--primary);
+                color: white;
+                margin-bottom: 20px;
+                border: none;
+              "
+            >
+              <small style="opacity: 0.8">Estimasi Saldo Kas</small>
+              <h2 id="labaRugi" style="margin: 5px 0 0; font-size: 1.8rem">
+                Rp 0
+              </h2>
+            </div>
+
+            <div class="divider">
+              <span
+                class="material-icons"
+                style="font-size: 16px; margin-right: 5px"
+                >assignment</span
+              >
+              <span>Aktivitas Terbaru</span>
+            </div>
+
+            <div id="timelineContainer">
+              <div style="text-align: center; padding: 40px; color: #ccc">
+                <span class="material-icons" style="font-size: 48px"
+                  >history_toggle_off</span
+                >
+                <p>Belum ada transaksi</p>
+                <div style="padding: 0 20px; margin-top: 20px">
+                  <button
+                    onclick="kirimRekapPribadi()"
+                    class="btn-wa"
+                    style="
+                      width: 100%;
+                      background: #25d366;
+                      color: white;
+                      border: none;
+                      padding: 14px;
+                      border-radius: 15px;
+                      font-weight: 600;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 10px;
+                      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+                    "
+                  >
+                    <i class="fab fa-whatsapp" style="font-size: 20px"></i>
+                    Kirim Laporan ke WA Saya
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="profil" class="slide-page">
+          <div
+            class="profile-header"
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              padding: 40px 20px;
+              text-align: center;
+              background: white;
+              border-radius: 0 0 30px 30px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            "
+          >
+            <div
+              class="avatar-wrapper"
+              onclick="document.getElementById('input-foto').click()"
+              style="
+                position: relative;
+                display: inline-block;
+                margin-bottom: 20px;
+              "
+            >
+              <div
+                id="profile-pic-container"
+                style="
+                  width: 110px;
+                  height: 110px;
+                  background: var(--primary);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  overflow: hidden;
+                  border: 4px solid #fff;
+                  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                "
+              >
+                <span
+                  id="default-avatar-icon"
+                  class="material-icons"
+                  style="font-size: 60px; color: white"
+                  >account_circle</span
+                >
+                <img
+                  id="profile-img-preview"
+                  src=""
+                  style="
+                    display: none;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                  "
+                />
+              </div>
+
+              <div
+                style="
+                  position: absolute;
+                  bottom: 5px;
+                  right: 5px;
+                  background: var(--primary);
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 50%;
+                  border: 2px solid white;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                "
+              >
+                <span
+                  class="material-icons"
+                  style="font-size: 18px; color: white"
+                  >camera_alt</span
+                >
+              </div>
+              <input
+                type="file"
+                id="input-foto"
+                hidden
+                accept="image/*"
+                onchange="previewImage(this)"
+              />
+            </div>
+
+            <div
+              style="display: flex; flex-direction: column; align-items: center"
+            >
+              <div style="display: flex; align-items: center; gap: 8px">
+                <h2
+                  id="user-name"
+                  style="
+                    margin: 0;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: #333;
+                  "
+                >
+                  Sakti Pratama
+                </h2>
+                <span
+                  class="material-icons"
+                  onclick="editUsername()"
+                  style="
+                    font-size: 20px;
+                    color: var(--primary);
+                    cursor: pointer;
+                    padding: 5px;
+                  "
+                  >edit</span
+                >
+              </div>
+              <p
+                id="displayStatus"
+                class="status-tag"
+                style="
+                  margin-top: 8px;
+                  background: #e8f5e9;
+                  color: #2e7d32;
+                  padding: 4px 12px;
+                  border-radius: 20px;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                "
+              >
+                Owner Sayur Kusna
+              </p>
+            </div>
+          </div>
+
+          <div class="page-body" style="padding: 25px 20px">
+            <div
+              class="menu-group-label"
+              style="
+                font-size: 0.75rem;
+                color: #aaa;
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-bottom: 15px;
+                margin-left: 5px;
+                letter-spacing: 1px;
+              "
+            >
+              Manajemen Akun
+            </div>
+
+            <div
+              class="profile-card-container"
+              style="
+                background: white;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+              "
+            >
+              <div
+                onclick="showPage('pengaturan')"
+                style="
+                  display: flex;
+                  align-items: center;
+                  padding: 18px;
+                  border-bottom: 1px solid #f8f9fa;
+                  cursor: pointer;
+                "
+              >
+                <div
+                  style="
+                    width: 40px;
+                    height: 40px;
+                    background: #e3f2fd;
+                    color: #2196f3;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-right: 15px;
+                  "
+                >
+                  <span class="material-icons" style="font-size: 20px"
+                    >settings</span
+                  >
+                </div>
+                <div style="flex: 1">
+                  <h4 style="margin: 0; font-size: 0.95rem; color: #333">
+                    Pengaturan Toko
+                  </h4>
+                </div>
+                <span
+                  class="material-icons"
+                  style="color: #ccc; font-size: 20px"
+                  >chevron_right</span
+                >
+              </div>
+
+              <div
+                onclick="logout()"
+                style="
+                  display: flex;
+                  align-items: center;
+                  padding: 18px;
+                  cursor: pointer;
+                "
+              >
+                <div
+                  style="
+                    width: 40px;
+                    height: 40px;
+                    background: #ffebee;
+                    color: #e74c3c;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-right: 15px;
+                  "
+                >
+                  <span class="material-icons" style="font-size: 20px"
+                    >logout</span
+                  >
+                </div>
+                <div style="flex: 1">
+                  <h4 style="margin: 0; font-size: 0.95rem; color: #e74c3c">
+                    Keluar
+                  </h4>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center">
+              <p style="font-size: 0.7rem; color: #bbb; margin: 0">
+                Sayur Kusna App Version 2.0
+              </p>
+              <p style="font-size: 0.7rem; color: #bbb; margin: 5px 0 0">
+                &copy; 2026 Developer Team
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dagang" class="page">
+      <div class="appbar">
+        <div class="appbar-content">
+          <button class="back-icon" onclick="showPage('beranda')">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <span>Manajemen Dagang</span>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="card">
+          <h3>Input Keuntungan</h3>
+          <label>Modal Awal</label><input id="modal" placeholder="Rp 0" />
+          <label>Uang Masuk</label><input id="uangMasuk" placeholder="Rp 0" />
+          <label>Sisa Barang</label><input id="sisaBarang" placeholder="Rp 0" />
+          <button onclick="hitungDagang()" class="btn-tambah-simpel">
+            <i class="fas fa-plus"></i> Hitung
+          </button>
+        </div>
+        <div id="hasilDagang"></div>
+      </div>
+    </div>
+
+    <div id="pesanan" class="page">
+      <div class="appbar">
+        <div class="appbar-content">
+          <button class="back-icon" onclick="showPage('beranda')">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <span>Daftar Pesanan</span>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="card">
+          <h3>Tambah Pesanan</h3>
+          <input type="text" id="namaPelanggan" placeholder="Nama pelanggan" />
+          <input type="text" id="barangPesanan" placeholder="Barang" />
+          <input type="number" id="jumlahPesanan" placeholder="Jumlah" />
+          <button onclick="tambahPesanan()" class="btn-tambah-simpel">
+            <i class="fas fa-plus"></i> Tambah
+          </button>
+        </div>
+        <div id="listPesananContainer"></div>
+      </div>
+    </div>
+
+    <div id="hutang" class="page">
+      <div class="appbar">
+        <div class="appbar-content">
+          <button class="back-icon" onclick="showPage('beranda')">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <span>Manajemen Hutang</span>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="card">
+          <h3>Catat Hutang</h3>
+          <input id="namaHutang" placeholder="Nama pelanggan" />
+          <input id="jumlahHutang" placeholder="Jumlah Rp" />
+          <button onclick="tambahHutang()" class="btn-tambah-simpel">
+            <i class="fas fa-plus"></i> Simpan
+          </button>
+        </div>
+        <div id="listHutangContainer"></div>
+      </div>
+    </div>
+
+    <div id="pengaturan" class="page">
+      <div class="appbar">
+        <div class="appbar-content">
+          <button class="back-icon" onclick="showPage('profil')">
+            <span class="material-icons">arrow_back</span>
+          </button>
+          <span>Pengaturan Profil</span>
+        </div>
+      </div>
+      <div class="page-body">
+        <div class="card">
+          <input id="editNama" placeholder="Nama Lengkap" />
+          <select id="editStatus">
+            <option>Pemilik Toko</option>
+            <option>Admin</option>
+            <option>Karyawan</option>
+          </select>
+          <input id="editPhone" placeholder="Nomor HP" />
+          <input id="editUser" placeholder="Username" />
+          <button onclick="simpanProfil()" class="btn-save">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="navbar">
+      <button
+        data-page="beranda"
+        onclick="showPage('beranda')"
+        class="nav-item"
+      >
+        <i class="fas fa-home"></i><span>Beranda</span>
+      </button>
+      <button
+        data-page="riwayat"
+        onclick="showPage('riwayat')"
+        class="nav-item"
+      >
+        <i class="fas fa-history"></i><span>Riwayat</span>
+      </button>
+      <button data-page="profil" onclick="showPage('profil')" class="nav-item">
+        <i class="fas fa-user"></i><span>Profil</span>
+      </button>
+    </div>
+
+    <div id="modalNotif" class="modal-notif">
+      <div class="modal-content">
+        <p id="notifText"></p>
+        <button onclick="tutupNotif()">OK</button>
+      </div>
+    </div>
+    <div id="modalBayar" class="modal-notif">...</div>
+    <div id="modalHapus" class="modal-notif">...</div>
+
+    <script src="frontend/script.js?v=1.1"></script>
+  </body>
+</html>
